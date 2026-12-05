@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Машинка и пейзаж</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 88% 15%, #FFD700 38px, rgba(255, 215, 0, 0.3) 52px, transparent 58px),
+        radial-gradient(ellipse 35% 35px at 18% 58%, #2ecc71 99%, transparent 100%),
+        radial-gradient(ellipse 40% 40px at 55% 58%, #2ecc71 99%, transparent 100%),
+        radial-gradient(ellipse 35% 35px at 88% 58%, #2ecc71 99%, transparent 100%),
+        repeating-linear-gradient(90deg, #FFF 0px, #FFF 45px, transparent 45px, transparent 90px),
+        linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 58%, #2ecc71 58%, #27ae60 66%, #555 66%, #333 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 6px, 100% 100%;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 83%, 0 0;
+      background-repeat: no-repeat;
+    }
+
+    .house {
+      position: absolute;
+      bottom: 42%;
+      width: 90px;
+      height: 75px;
+      background-color: #f7e1a0;
+      background-image: 
+        linear-gradient(#5c3a21, #5c3a21),
+        linear-gradient(#5c3a21, #5c3a21),
+        linear-gradient(#a8dadc, #a8dadc);
+      background-size: 32px 3px, 3px 32px, 32px 32px;
+      background-position: 29px 35px, 43px 21px, 29px 21px;
+      background-repeat: no-repeat;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .house::before {
+      content: '';
+      position: absolute;
+      top: -45px;
+      left: -8px;
+      width: 106px;
+      height: 45px;
+      background: #c05621;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    .house::after {
+      content: '';
+      position: absolute;
+      top: -38px;
+      left: 12px;
+      width: 14px;
+      height: 28px;
+      background: #8d4019;
+      z-index: -1;
+    }
+
+    .h1 { left: 10%; }
+    .h2 { left: 38%; background-color: #f4a261; bottom: 41%; }
+    .h3 { left: 68%; background-color: #e9c46a; }
+
+    .tree {
+      position: absolute;
+      bottom: 42%;
+      width: 14px;
+      height: 55px;
+      background: #8d5524;
+    }
+
+    .tree::before {
+      content: '';
+      position: absolute;
+      top: -55px;
+      left: -28px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4cd137, #218c74);
+    }
+
+    .t1 { left: 26%; }
+    .t2 { left: 55%; bottom: 41%; }
+    .t3 { left: 86%; }
+
+    .car {
+      position: absolute;
+      bottom: 22%;
+      width: 200px;
+      height: 45px;
+      background-color: #e63946;
+      background-image:
+        radial-gradient(ellipse at 195px 25px, #ffea00 4px, #ffbe0b 7px, transparent 8px),
+        radial-gradient(ellipse at 4px 22px, #ff0000 4px, #b30000 7px, transparent 8px);
+      border-radius: 15px 35px 8px 8px;
+      box-shadow: 
+        inset 0 -5px 0 rgba(0, 0, 0, 0.2),
+        0 14px 10px -5px rgba(0, 0, 0, 0.5);
+      animation: drive 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 10;
+    }
+
+    .car::before {
+      content: '';
+      position: absolute;
+      top: -32px;
+      left: 30px;
+      width: 110px;
+      height: 35px;
+      background-color: #e63946;
+      border-radius: 25px 40px 0 0;
+      background-image: linear-gradient(
+        90deg, 
+        transparent 10px, 
+        #a8dadc 10px, #a8dadc 48px,
+        #e63946 48px, #e63946 56px,
+        #a8dadc 56px, #a8dadc 98px,
+        transparent 98px
+      );
+      background-size: 100% 24px;
+      background-position: 0 6px;
+      background-repeat: no-repeat;
+    }
+
+    .car::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 25px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ddd 32%, #444 35%, #111 70%);
+      box-shadow: 
+        115px 0 0 -11px #ddd,
+        115px 0 0 -9px #444,
+        115px 0 0 0 #111;
+    }
+
+    @keyframes drive {
+      0% {
+        left: -210px;
+      }
+      100% {
+        left: calc(100vw - 250px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="house h1"></div>
+  <div class="tree t1"></div>
+  <div class="house h2"></div>
+  <div class="tree t2"></div>
+  <div class="house h3"></div>
+  <div class="tree t3"></div>
+  <div class="car"></div>
+
+</body>
+</html>
